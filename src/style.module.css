@@ -1,0 +1,32 @@
+:root {
+    --background: #b0b0ff;
+    --item: #ccf0ff;
+    --text: #252525;
+}
+.container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    padding: 30px;
+    background-color: var(--background);
+    border: solid var(--text) 2px;
+    border-radius: 15px;
+    color: var(--text);
+    font-family: sans-serif;
+    letter-spacing: 2%;
+}
+.form {
+    display: flex;
+    flex-direction: column;
+}
+.students {
+    display: flex;
+    gap: 15px;
+    flex-direction: column;
+    width: 400px;
+}
+.student {
+    background-color: var(--item);
+    border: solid var(--text) 2px;
+    border-radius: 15px;
+}

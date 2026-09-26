@@ -1,0 +1,30 @@
+.game {
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.info {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  font-size: 20px;
+}
+
+.field {
+  position: relative;
+  width: 700px;
+  height: 400px;
+  margin: 30px auto;
+  border: 3px solid black;
+  overflow: hidden;
+}
+
+.monster {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  font-size: 50px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}

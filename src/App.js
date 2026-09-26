@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import {Component} from "react";
+import Casino from "./components/Casino";
+import CrazyFrog from "./components/CrazyFrog";
+import CatchABalloon from "./components/CatchABalloon";
+import CodeLock from "./components/CodeLock";
+import CemoryGame from "./components/CemoryGame";
+import Form from "./components/Form";
+import StudentForm from "./components/StudentForm";
+import Monster from "./components/monster-game/Monster";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class App extends Component {
+  render() {
+    return (
+      <>
+        <Casino/>
+        <CrazyFrog/>
+        <CatchABalloon/>
+        <CodeLock/>
+        <CemoryGame/>
+        <Form/>
+        <StudentForm/>
+        <Monster/>
+      </>
+    );
+  }
 }
 
 export default App;
