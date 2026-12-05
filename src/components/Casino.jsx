@@ -1,14 +1,13 @@
-import { Component } from "react";
+import { useState } from "react";
+
 const EMOJIS = ["🐼", "🕳️", "💃", "🧸", "🚩", "😨"];
 
-export default class Casino extends Component {
-    state = {
-        slots: ["?", "?", "?"],
-        message: "",
-        balance: 100,
-    }
-    roll = () => {
-        if (this.state.balance < 10) {
+export default function Casino() {
+    const [slots, setSlots] = useState(["?", "?", "?"]),
+        [message, setMessage] = useState(""),
+        [balance, setBalance] = useState(100);
+    function roll() {
+        if (balance < 10) {
             return;
         }
         const randomSlots = Array.from({length: 3}, () => {
@@ -26,27 +25,22 @@ export default class Casino extends Component {
                 prize = 200;
             }
         }
-        this.setState(prevState => ({
-            slots: randomSlots,
-            message: isWinner ? "JACKPOT" :  "Better luck next time, buddy",
-            balance: prevState.balance - 10 + prize,
-        }));
+        setSlots(randomSlots);
+        setMessage(isWinner ? "JACKPOT" :  "Better luck next time, buddy");
+        setBalance(prev => prev - 10 + prize);
     }
-    topUpBalance = () => {
-        this.setState(prevState => ({balance: prevState.balance + 100}));
+    function topUpBalance() {
+        setBalance(prev => prev + 100);
     }
-    render() {
-        const {slots, message, balance} = this.state;
-        return(
-            <>
-                <h2>CASINO</h2>
-                <p>{balance}</p>
-                {slots.join(" ")}
-                <button onClick={this.roll} disabled={balance < 10}>Roll!</button>
-                <p>{message}</p>
-                <p>{balance < 10 ? "Please get more money" : ""}</p>
-                <button onClick={this.topUpBalance}>Top up balance</button>
-            </>
-        );
-    }
+    return(
+        <>
+            <h2>CASINO</h2>
+            <p>{balance}</p>
+            {slots.join(" ")}
+            <button onClick={roll} disabled={balance < 10}>Roll!</button>
+            <p>{message}</p>
+            <p>{balance < 10 ? "Please get more money" : ""}</p>
+            <button onClick={topUpBalance}>Top up balance</button>
+        </>
+    );
 }

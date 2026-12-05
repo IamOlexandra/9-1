@@ -1,32 +1,31 @@
 :root {
-    --background: #b0b0ff;
-    --item: #ccf0ff;
-    --text: #252525;
+    --background: #dcdcdc;
+    --main: #636363;
+    --accent: #ff0000;
+}
+
+.header {
+    background-color: var(--main);
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.footer {
+    background-color: var(--main);
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.navigation {
+    display: flex;
+    gap: 40px;
 }
 .container {
-    display: flex;
-    gap: 30px;
     width: 100%;
-    padding: 30px;
-    background-color: var(--background);
-    border: solid var(--text) 2px;
-    border-radius: 15px;
-    color: var(--text);
-    font-family: sans-serif;
-    letter-spacing: 2%;
-}
-.form {
-    display: flex;
-    flex-direction: column;
-}
-.students {
-    display: flex;
-    gap: 15px;
-    flex-direction: column;
-    width: 400px;
-}
-.student {
-    background-color: var(--item);
-    border: solid var(--text) 2px;
-    border-radius: 15px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 15px;
 }

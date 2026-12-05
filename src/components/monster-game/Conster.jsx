@@ -1,7 +1,7 @@
 import { Component } from "react";
 import "./monster.css"
 
-export default class Monster extends Component {
+export default class Conster extends Component {
     state = {
         bestScore: 0,
         score: 0,

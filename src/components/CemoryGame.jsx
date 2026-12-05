@@ -1,91 +1,79 @@
-import { Component } from "react";
+import { useEffect, useState } from "react";
 
 const COLORS = ["red", "green", "blue", "yellow"];
 
-export default class CemoryGame extends Component {
-    state = {
-        sequence: [],
-        userSequence: [],
-        activeColor: "",
-        score: 0,
-        message: "",
-        isWaiting: false,
-    }
-    timer = null;
-    handleClick = color => {
-        if (this.state.isWaiting) {return}
-        const userSequence = [...this.state.userSequence, color];
-        if (color !== this.state.sequence[userSequence.length - 1]) {
-            this.setState({message: "Неправильний колір!"});
+export default function CemoryGame() {
+    const [sequence, setSequence] = useState([]);
+    const [userSequence, setUserSequence] = useState([]);
+    const [activeColor, setActiveColor] = useState("");
+    const [score, setScore] = useState(0);
+    const [message, setMessage] = useState("");
+    const [isWaiting, setIsWaiting] =useState(false);
+    let timer = null;
+    function handleClick (color) {
+        if (isWaiting) {return}
+        const newUserSequence = [...userSequence, color];
+        if (color !== sequence[newUserSequence.length - 1]) {
+            setMessage("Неправильний колір!");
             return;
         }
-        if (userSequence.length === this.state.sequence.length) {
-            this.setState(prev => ({
-                userSequence,
-                score: prev.score + 1, 
-                message: "Ти переміг",
-            }));
+        if (newUserSequence.length === sequence.length) {
+            setUserSequence(newUserSequence);
+            setScore(prev => prev + 1);
+            setMessage("Ти переміг");
             return;
         }
-        this.setState({userSequence, message: "Хай буде"});
+        setUserSequence(newUserSequence);
+        setMessage("Хай буде");
     }
-    startGame = () => {
-        const sequence = [];
+    function startGame() {
+        const newSequence = [];
         for(let i = 0; i < 4; i++) {
-            sequence.push(COLORS[Math.floor(Math.random() * COLORS.length)]);
+            newSequence.push(COLORS[Math.floor(Math.random() * COLORS.length)]);
         }
-        this.setState({
-            sequence,
-            userSequence: "",
-        });
+        setSequence(newSequence);
+        setUserSequence(userSequence);
     }
-    showColor = () => {
-        const randomColor = COLORS[Math.floor(Math.random() * COLORS.length)];
-        this.setState({
-            correctColor: randomColor,
-            activeColor: randomColor,
-            isWaiting: true,
-        });
-        setTimeout(() => {
-            this.setState({
-                activeColor: null,
-                isWaiting: false,
-            })
-        }, 300)
-    }
-    componentDidUpdate(prevProps, prevState) {
-        if (prevState.sequence !== this.state.sequence) {
-            console.log(this.state.sequence);
-            this.showSequence();
-        }
-    }
-    showSequence = () => {
-        const {sequence} = this.state;
-        this.setState({isWaiting: true})
+    // function showColor() {
+    //     const randomColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+    //     setCorrectColor(randomColor);
+    //     setActiveColor(randomColor);
+    //     setIsWaiting(true);
+    //     setTimeout(() => {
+    //         setActiveColor(null);
+    //         setIsWaiting(false)
+    //     }, 300)
+    // }
+    useEffect(() => {
+        showSequence();
+    }, [sequence]);
+    function showSequence() {
+        setIsWaiting(true);
         sequence.forEach((color, index) => {
-            setTimeout(() => this.setState({activeColor: color}), 800 * index);
-            setTimeout(() => this.setState({activeColor: ""}), 800 * (index + 1) - 200);
+            setTimeout(() => setActiveColor(color), 800 * index);
+            setTimeout(() => setActiveColor(""), 800 * (index + 1) - 200);
         });
-        this.timer = setTimeout(() => this.setState({isWaiting: false, message: "Повтори"}), sequence.length * 800);
+        timer = setTimeout(() => {
+            setIsWaiting(false);
+            setMessage("Повтори")
+        }, sequence.length * 800);
     }
-    componentWillUnmount() {
-        clearTimeout(this.timer);
-    }
-    render() {
-        return (
-            <>
-                {COLORS.map(color => (
-                    <button key={color} onClick={() => this.handleClick(color)} style={{
-                        width: "100px",
-                        height: "100px",
-                        backgroundColor: this.state.activeColor === color ? "white" : color,
-                    }}></button>
-                ))}
-                <p>{this.state.message}</p>
-                <button onClick={() => {this.startGame()}}>START</button>
-            </>
-        );
-    }
+    useEffect(() => {
+        return clearTimeout(timer);
+    })
+    return (
+        <>
+            {COLORS.map(color => (
+                <button key={color} onClick={() => handleClick(color)} style={{
+                    width: "100px",
+                    height: "100px",
+                    backgroundColor: activeColor === color ? "white" : color,
+                }}></button>
+            ))}
+            <p>{message}</p>
+            <button onClick={() => {startGame()}}>START</button>
+        </>
+    );
 }
 
 // Допишимо, коли вивчимо щось там
